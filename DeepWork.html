@@ -1,0 +1,697 @@
+HTML
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepWork - İnteraktif Prototip</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        comfortaa: ['Comfortaa', 'sans-serif'],
+                    },
+                    colors: {
+                        deepDark: '#090d16',
+                        deepCard: '#131926',
+                        accentCyan: '#06b6d4',
+                        accentBlue: '#3b82f6',
+                        brandWhite: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tamamen pürüzsüz geçişler için */
+        .fade-enter {
+            opacity: 0;
+            transform: scale(0.98);
+        }
+        .fade-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131926;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 10px;
+        }
+        /* Parıldama efekti */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        .glow-effect {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-brandWhite font-sans min-h-screen flex items-center justify-center p-4 md:p-8 overflow-x-hidden">
+
+    <!-- ARKA PLAN DEKORATİF BLOB'LAR (Aesthetic ve Tasarımsal Derinlik) -->
+    <div class="absolute top-10 left-10 w-96 h-96 bg-accentCyan/10 rounded-full blur-[120px] pointer-events-none glow-effect"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-accentBlue/10 rounded-full blur-[120px] pointer-events-none glow-effect" style="animation-delay: 1.5s;"></div>
+
+    <!-- ANA PREZANTASYON PANELİ -->
+    <div class="w-full max-w-6xl bg-deepDark/40 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center justify-between shadow-2xl relative z-10">
+        
+        <!-- SOL PANEL: PROJE DETAYLARI & JÜRİ NOTLARI -->
+        <div class="w-full lg:w-1/2 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-accentCyan/10 border border-accentCyan/30 text-accentCyan text-xs rounded-full uppercase font-semibold tracking-wider">HACKATHON MVP PROTOTİPİ</span>
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs text-slate-400">Canlı Sistem</span>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                    <!-- Referans verilen Beyaz Minimal Logo -->
+                    <img src="watermarked_img_17361856167595880688.png" alt="DeepWork Logo" class="w-12 h-12 object-contain bg-white/5 rounded-xl p-1 border border-white/10">
+                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-accentCyan bg-clip-text text-transparent">
+                        DeepWork <span class="font-light text-accentCyan">MindMint</span>
+                    </h1>
+                </div>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                    Göz Takip (Eye-Tracking) ve Ortam Ses Analizi yapay zekasını, sürdürülebilir bir fintech mikro-kazanç modeliyle birleştiren devrimsel derin odaklanma asistanı.
+                </p>
+            </div>
+
+            <!-- TEKNİK JÜRİ BİLGİLENDİRME KARTLARI -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-deepCard/60 border border-white/5 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2 text-accentCyan">
+                        <i class="fa-solid fa-eye text-lg"></i>
+                        <h3 class="font-bold text-sm">Computer Vision (Göz Takip)</h3>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Cihaz içi yapay zeka (On-Device AI) modeli ile göz bebeği koordinatlarını hesaplar ve ekrana odaklanma kalitesini ölçer. Veriler asla buluta gitmez.
+                    </p>
+                </div>
+                <div class="bg-deepCard/60 border border-white/5 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2 text-accentBlue">
+                        <i class="fa-solid fa-microphone text-lg"></i>
+                        <h3 class="font-bold text-sm">Audio AI (Ses Analitiği)</h3>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Ortam gürültü grafiğini canlı ölçümler, dikkat dağıtan ani ses dalgalarını yakalayarak "Derin Çalışma Skoruna" etki ettirir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NASIL ÇALIŞIR? KILAVUZU -->
+            <div class="bg-accentCyan/5 border border-accentCyan/10 rounded-2xl p-4 space-y-2">
+                <h4 class="text-sm font-semibold text-accentCyan flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i> İnteraktif Test Rehberi:
+                </h4>
+                <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                    <li>Sağdaki telefonda yer alan <strong class="text-accentCyan">Odaklanmayı Başlat</strong> butonuna basarak yapay zekayı simüle edin.</li>
+                    <li>Telefonunuzun kamerasına izin verirseniz <strong>canlı göz takip kılavuzunu</strong> görebilirsiniz.</li>
+                    <li>Süre ilerledikçe gerçek zamanlı olarak <strong class="text-emerald-400">Coin (DWC)</strong> kazanacaksınız.</li>
+                    <li>Kazandığınız Coin'leri <strong>Cüzdan/Market</strong> sekmesinden harcayıp gerçek QR kod üretebilirsiniz!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SAĞ PANEL: MOBİL CİHAZ PROTOTİPİ (GÖZ ALICI SMARTPHONE MOCKUP) -->
+        <div class="w-full lg:w-auto flex justify-center">
+            <!-- Telefon Çerçevesi -->
+            <div class="w-[370px] h-[720px] bg-[#0c0f17] rounded-[50px] p-3 shadow-2xl border-4 border-slate-800 relative flex flex-col overflow-hidden">
+                
+                <!-- Ahize / Kamera Çentiği (Dynamic Island Mock) -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-full z-50 flex items-center justify-between px-3">
+                    <div class="w-2.5 h-2.5 bg-accentCyan/40 rounded-full animate-pulse"></div>
+                    <span class="text-[9px] text-accentCyan font-bold tracking-widest">DEEP AI</span>
+                    <div class="w-3.5 h-1 bg-slate-900 rounded-full"></div>
+                </div>
+
+                <!-- CİHAZ İÇİ EKRAN (TAB SİSTEMİ) -->
+                <div id="phone-screen" class="w-full h-full bg-deepDark rounded-[40px] pt-10 pb-6 px-4 flex flex-col justify-between overflow-y-auto relative">
+                    
+                    <!-- DİNAMİK TOP NAV (Her ekranda bakiye ve profil gösterir) -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-3">
+                        <div class="flex items-center gap-2">
+                            <img src="watermarked_img_17361856167595880688.png" alt="Mini Logo" class="w-6 h-6 object-contain bg-white/5 rounded-lg">
+                            <span class="text-xs font-bold font-comfortaa">DeepWork</span>
+                        </div>
+                        <!-- Canlı Bakiye Göstergesi -->
+                        <div class="bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                            <i class="fa-solid fa-coins text-emerald-400 text-xs"></i>
+                            <span id="wallet-balance-top" class="text-xs font-bold text-emerald-400">12.45</span>
+                            <span class="text-[9px] text-emerald-300 font-semibold">DWC</span>
+                        </div>
+                    </div>
+
+                    <!-- ================= TAB 1: ODAKLANMA (HOME) ================= -->
+                    <div id="tab-focus" class="flex-grow flex flex-col justify-between space-y-4 tab-content">
+                        <!-- Yapay Zeka Kamera ve Ses Analizi Canlı Simülasyon Alanı -->
+                        <div class="relative bg-deepCard border border-white/10 rounded-2xl overflow-hidden h-44 flex flex-col items-center justify-center">
+                            
+                            <!-- Canlı Web Kamerası veya Fallback Görsel -->
+                            <video id="webcam" class="absolute inset-0 w-full h-full object-cover opacity-60 hidden" autoplay playsinline muted></video>
+                            <canvas id="camera-overlay" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+                            
+                            <!-- Kamera İzin Vermeyenler İçin Hazır Animasyon Mock -->
+                            <div id="camera-fallback" class="text-center p-3 space-y-2 z-0">
+                                <div class="relative inline-block">
+                                    <i class="fa-solid fa-eye text-3xl text-accentCyan/80 animate-pulse"></i>
+                                    <!-- Yapay zeka hedefleyici çizgileri -->
+                                    <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-accentCyan"></div>
+                                    <div class="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-accentCyan"></div>
+                                    <div class="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-accentCyan"></div>
+                                    <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-accentCyan"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-400 max-w-[200px] mx-auto">
+                                    Canlı göz takibini başlatmak için tarayıcı kamera iznini açabilirsiniz.
+                                </p>
+                                <button onclick="startRealWebcam()" id="btn-camera-grant" class="px-2.5 py-1 bg-accentCyan/20 hover:bg-accentCyan/30 border border-accentCyan/40 text-[10px] rounded-lg font-semibold transition">
+                                    <i class="fa-solid fa-camera mr-1"></i> Kamerayı Etkinleştir
+                                </button>
+                            </div>
+
+                            <!-- Yapay Zeka Canlı Tarama Durumu -->
+                            <div class="absolute top-2 left-2 z-20 flex gap-1.5">
+                                <span id="badge-eye" class="bg-slate-900/80 border border-white/15 px-2 py-0.5 rounded text-[8px] flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full inline-block" id="status-eye-dot"></span>
+                                    GÖZ: <span id="status-eye">Beklemede</span>
+                                </span>
+                                <span id="badge-noise" class="bg-slate-900/80 border border-white/15 px-2 py-0.5 rounded text-[8px] flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full inline-block" id="status-audio-dot"></span>
+                                    SES: <span id="status-audio">Beklemede</span>
+                                </span>
+                            </div>
+
+                            <!-- Ortam Ses Dalgaları (Animasyonlu) -->
+                            <div class="absolute bottom-2 right-2 z-20 flex items-end gap-0.5 h-6">
+                                <div class="w-0.5 bg-accentBlue rounded-full sound-bar h-2"></div>
+                                <div class="w-0.5 bg-accentBlue rounded-full sound-bar h-4"></div>
+                                <div class="w-0.5 bg-accentBlue rounded-full sound-bar h-1"></div>
+                                <div class="w-0.5 bg-accentBlue rounded-full sound-bar h-5"></div>
+                                <div class="w-0.5 bg-accentBlue rounded-full sound-bar h-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sayaç Çemberi -->
+                        <div class="flex flex-col items-center justify-center py-2 relative">
+                            <!-- Çember Arkası Glow -->
+                            <div id="glow-ring" class="absolute w-44 h-44 bg-accentCyan/5 rounded-full blur-xl pointer-events-none transition-all duration-500"></div>
+                            
+                            <!-- Süre ve Coin Kazanma Hızı -->
+                            <div class="z-10 text-center space-y-1">
+                                <div id="timer-display" class="text-4xl md:text-5xl font-extrabold tracking-tight tabular-nums">25:00</div>
+                                <div class="text-[10px] text-slate-400 uppercase tracking-widest flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-chart-line text-accentCyan"></i>
+                                    Odaklanma Hızı: <span class="text-accentCyan font-bold">1x</span>
+                                </div>
+                                <div id="earning-popup" class="text-xs text-emerald-400 font-bold opacity-0 transition-opacity duration-300">
+                                    +0.05 DWC Kazandın!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Çalışma Modu Seçimi -->
+                        <div id="settings-group" class="grid grid-cols-2 gap-2">
+                            <button class="bg-deepCard border border-white/15 rounded-xl p-2.5 text-left focus-mode-btn border-accentCyan" onclick="setTimer(25)">
+                                <span class="text-[10px] text-slate-400 block font-semibold">POMODORO</span>
+                                <span class="text-xs font-bold">25 Dakika</span>
+                            </button>
+                            <button class="bg-deepCard border border-white/5 rounded-xl p-2.5 text-left focus-mode-btn" onclick="setTimer(50)">
+                                <span class="text-[10px] text-slate-400 block font-semibold">DERİN ODAK</span>
+                                <span class="text-xs font-bold">50 Dakika</span>
+                            </button>
+                        </div>
+
+                        <!-- ANA KONTROL BUTONU -->
+                        <button id="btn-toggle-focus" onclick="toggleFocus()" class="w-full py-4 bg-gradient-to-r from-accentCyan to-accentBlue hover:brightness-110 active:scale-[0.98] transition rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-accentCyan/15">
+                            <i id="btn-icon" class="fa-solid fa-play"></i>
+                            <span id="btn-text">Odaklanmayı Başlat</span>
+                        </button>
+                    </div>
+
+                    <!-- ================= TAB 2: CÜZDAN & MARKET (FINTECH) ================= -->
+                    <div id="tab-market" class="flex-grow flex flex-col justify-between space-y-4 tab-content hidden">
+                        <div class="space-y-3">
+                            <div class="bg-gradient-to-br from-deepCard to-slate-900 border border-white/10 rounded-2xl p-4 relative overflow-hidden">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl"></div>
+                                <span class="text-[10px] text-slate-400 font-bold tracking-wider block uppercase">DWC CÜZDANIM</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="wallet-balance-main" class="text-3xl font-extrabold text-white">12.45</span>
+                                    <span class="text-sm font-bold text-emerald-400">DWC</span>
+                                </div>
+                                <div class="text-[9px] text-slate-500 mt-2 flex items-center gap-1">
+                                    <i class="fa-solid fa-shield-halved"></i> Güvenli Blokzincir Altyapısı
+                                </div>
+                            </div>
+
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ödül Mağazası</h3>
+                            
+                            <!-- ÖDÜLLER LİSTESİ -->
+                            <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                                <!-- Ürün 1 -->
+                                <div class="bg-deepCard border border-white/5 p-3 rounded-xl flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-accentCyan">
+                                            <i class="fa-solid fa-glass-water text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold">Doğal Kaynak Suyu (0.5L)</h4>
+                                            <span class="text-[9px] text-slate-400">Tüm Kampüs Marketlerinde</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="redeemReward('Doğal Su', 2.0)" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-[10px] font-bold text-white transition">
+                                        2.0 DWC
+                                    </button>
+                                </div>
+                                <!-- Ürün 2 -->
+                                <div class="bg-deepCard border border-white/5 p-3 rounded-xl flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+                                            <i class="fa-solid fa-mug-hot text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold">Filtre Kahve</h4>
+                                            <span class="text-[9px] text-slate-400">Kampüs Kafeteryaları</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="redeemReward('Filtre Kahve', 5.0)" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-[10px] font-bold text-white transition">
+                                        5.0 DWC
+                                    </button>
+                                </div>
+                                <!-- Ürün 3 -->
+                                <div class="bg-deepCard border border-white/5 p-3 rounded-xl flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500">
+                                            <i class="fa-solid fa-cookie-bite text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold">Sağlıklı Protein Barı</h4>
+                                            <span class="text-[9px] text-slate-400">Anlaşmalı Kantinler</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="redeemReward('Protein Barı', 4.0)" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-[10px] font-bold text-white transition">
+                                        4.0 DWC
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= TAB 3: ANALİTİK (STATISTICS) ================= -->
+                    <div id="tab-stats" class="flex-grow flex flex-col justify-between space-y-4 tab-content hidden">
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Odaklanma Raporu</h3>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-deepCard border border-white/5 rounded-xl p-3">
+                                    <span class="text-[9px] text-slate-400 font-bold block uppercase">ODAK SÜRESİ</span>
+                                    <span class="text-lg font-extrabold text-accentCyan">240 Dk</span>
+                                    <span class="text-[9px] text-emerald-400 block mt-1"><i class="fa-solid fa-arrow-trend-up"></i> %18 Artış</span>
+                                </div>
+                                <div class="bg-deepCard border border-white/5 rounded-xl p-3">
+                                    <span class="text-[9px] text-slate-400 font-bold block uppercase">EKRAN SÜRESİ</span>
+                                    <span class="text-lg font-extrabold text-rose-400">-1.5 Saat</span>
+                                    <span class="text-[9px] text-emerald-400 block mt-1"><i class="fa-solid fa-arrow-trend-down"></i> %22 Azalma</span>
+                                </div>
+                            </div>
+
+                            <!-- Basit İstatistik Grafiği (SVG) -->
+                            <div class="bg-deepCard border border-white/5 rounded-2xl p-3 space-y-2">
+                                <span class="text-[9px] text-slate-400 font-bold block uppercase">Haftalık Odaklanma Trendi</span>
+                                <div class="h-28 w-full flex items-end justify-between pt-4 px-1 relative">
+                                    <!-- Grafik Sütunları -->
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">20d</span>
+                                        <div class="w-2.5 bg-accentBlue/40 rounded-t h-8"></div>
+                                        <span class="text-[8px] text-slate-500">Pzt</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">45d</span>
+                                        <div class="w-2.5 bg-accentBlue/60 rounded-t h-16"></div>
+                                        <span class="text-[8px] text-slate-500">Sal</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">15d</span>
+                                        <div class="w-2.5 bg-accentBlue/40 rounded-t h-6"></div>
+                                        <span class="text-[8px] text-slate-500">Çar</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">60d</span>
+                                        <div class="w-2.5 bg-accentCyan rounded-t h-20 shadow-lg shadow-accentCyan/20"></div>
+                                        <span class="text-[8px] text-accentCyan font-bold">Per</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">40d</span>
+                                        <div class="w-2.5 bg-accentBlue/60 rounded-t h-14"></div>
+                                        <span class="text-[8px] text-slate-500">Cum</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1 w-1/7">
+                                        <span class="text-[8px] text-slate-500">0d</span>
+                                        <div class="w-2.5 bg-slate-800 rounded-t h-1"></div>
+                                        <span class="text-[8px] text-slate-500">Cmt</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DİNAMİK ALT NAV (Tab Değiştirici) -->
+                    <div class="flex items-center justify-around border-t border-white/5 pt-3">
+                        <button onclick="switchTab('focus')" id="nav-focus" class="flex flex-col items-center gap-1 text-accentCyan">
+                            <i class="fa-solid fa-brain text-lg"></i>
+                            <span class="text-[10px] font-bold">Odaklan</span>
+                        </button>
+                        <button onclick="switchTab('market')" id="nav-market" class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition">
+                            <i class="fa-solid fa-store text-lg"></i>
+                            <span class="text-[10px] font-bold">Market</span>
+                        </button>
+                        <button onclick="switchTab('stats')" id="nav-stats" class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition">
+                            <i class="fa-solid fa-chart-simple text-lg"></i>
+                            <span class="text-[10px] font-bold">Rapor</span>
+                        </button>
+                    </div>
+
+                    <!-- QR KOD MODAL EKRANI (Ürün Alımında Açılır) -->
+                    <div id="qr-modal" class="absolute inset-0 bg-deepDark/95 backdrop-blur-md rounded-[40px] z-[100] flex flex-col items-center justify-center p-6 space-y-4 hidden transition-all duration-300">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center animate-bounce">
+                            <i class="fa-solid fa-circle-check text-2xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-bold text-sm" id="redeemed-title">Satın Alma Başarılı</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">Lütfen aşağıdaki QR Kodu market kasasındaki okuyucuya taratın.</p>
+                        </div>
+                        <!-- Dinamik QR Kod Alanı (Kasa Kodunun Simülasyonu) -->
+                        <div class="bg-white p-3 rounded-2xl shadow-xl border border-white/10 relative">
+                            <img id="qr-image" src="" alt="Voucher QR Code" class="w-40 h-40">
+                        </div>
+                        <!-- Geri Sayım Süresi -->
+                        <div class="text-[9px] text-slate-400">
+                            Geçerlilik süresi: <span class="text-accentCyan font-bold">04:59</span>
+                        </div>
+                        <button onclick="closeQRModal()" class="px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl text-xs font-semibold transition">
+                            Kapat
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PROTOTİP İNTERAKTİF JAVASCRIPT KODLARI -->
+    <script>
+        // Durum Değişkenleri
+        let isFocusing = false;
+        let timer = null;
+        let originalTime = 25 * 60; // saniye
+        let timeLeft = 25 * 60;
+        let userBalance = 12.45;
+        let activeTab = 'focus';
+        let isRealWebcamActive = false;
+        let videoStream = null;
+
+        // Yapay Zeka Canlı Değer Değişim Simülasyonu
+        let soundInterval = null;
+
+        // Sayacı Ekran Güncellemesi
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer-display').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Çalışma Modu Ayarı (25 veya 50 Dakika)
+        function setTimer(minutes) {
+            if (isFocusing) return;
+            originalTime = minutes * 60;
+            timeLeft = originalTime;
+            updateTimerDisplay();
+
+            // Seçilen modu görsel olarak işaretleme
+            document.querySelectorAll('.focus-mode-btn').forEach(btn => {
+                btn.classList.remove('border-accentCyan');
+                btn.classList.add('border-white/5');
+            });
+            event.currentTarget.classList.add('border-accentCyan');
+            event.currentTarget.classList.remove('border-white/5');
+        }
+
+        // Odaklanmayı Başlat / Durdur Tetikleyicisi
+        function toggleFocus() {
+            if (!isFocusing) {
+                // Başlatılıyor
+                isFocusing = true;
+                document.getElementById('btn-text').innerText = 'Odaklanmayı Bitir';
+                document.getElementById('btn-icon').className = 'fa-solid fa-stop';
+                document.getElementById('btn-toggle-focus').classList.replace('from-accentCyan', 'from-rose-500');
+                document.getElementById('btn-toggle-focus').classList.replace('to-accentBlue', 'to-rose-600');
+                document.getElementById('glow-ring').classList.replace('bg-accentCyan/5', 'bg-accentCyan/20');
+                
+                // Yapay Zeka Göstergelerini Aktifleştir
+                document.getElementById('status-eye').innerText = 'TAKİPTE';
+                document.getElementById('status-eye-dot').className = 'w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block animate-ping';
+                document.getElementById('status-audio').innerText = 'FİLTRE AÇIK';
+                document.getElementById('status-audio-dot').className = 'w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block';
+
+                // Ses barlarını canlandır
+                animateSoundBars(true);
+
+                // Geri sayımı ve Coin üretimini başlat
+                timer = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                        
+                        // Her 5 saniyede bir coin ekle (Simülasyon için hızlı akış)
+                        if (timeLeft % 5 === 0) {
+                            earnCoin(0.05);
+                        }
+                    } else {
+                        // Tamamlandı
+                        toggleFocus();
+                    }
+                }, 1000);
+
+            } else {
+                // Durduruluyor
+                isFocusing = false;
+                clearInterval(timer);
+                document.getElementById('btn-text').innerText = 'Odaklanmayı Başlat';
+                document.getElementById('btn-icon').className = 'fa-solid fa-play';
+                document.getElementById('btn-toggle-focus').classList.replace('from-rose-500', 'from-accentCyan');
+                document.getElementById('btn-toggle-focus').classList.replace('to-rose-600', 'to-accentBlue');
+                document.getElementById('glow-ring').classList.replace('bg-accentCyan/20', 'bg-accentCyan/5');
+                
+                // Yapay Zeka Göstergelerini Sıfırla
+                document.getElementById('status-eye').innerText = 'Beklemede';
+                document.getElementById('status-eye-dot').className = 'w-1.5 h-1.5 bg-slate-400 rounded-full inline-block';
+                document.getElementById('status-audio').innerText = 'Beklemede';
+                document.getElementById('status-audio-dot').className = 'w-1.5 h-1.5 bg-slate-400 rounded-full inline-block';
+
+                animateSoundBars(false);
+            }
+        }
+
+        // Canlı Coin Kazanma Mekanizması
+        function earnCoin(amount) {
+            userBalance += amount;
+            document.getElementById('wallet-balance-top').innerText = userBalance.toFixed(2);
+            document.getElementById('wallet-balance-main').innerText = userBalance.toFixed(2);
+            
+            // Pop-up Animasyonunu Göster
+            const pop = document.getElementById('earning-popup');
+            pop.innerText = `+${amount.toFixed(2)} DWC Kazandın!`;
+            pop.style.opacity = '1';
+            setTimeout(() => {
+                pop.style.opacity = '0';
+            }, 2500);
+        }
+
+        // Tab Değiştirme Sistemi (SPA yapısı)
+        function switchTab(tabId) {
+            // Aktif tab'i gizle
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Yeni tab'i göster
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Navigasyon buton renklerini sıfırla
+            document.querySelectorAll('div[border-t] button').forEach(btn => {
+                btn.className = "flex flex-col items-center gap-1 text-slate-400 hover:text-white transition";
+            });
+
+            // Aktif nav butonunu renklendir
+            document.getElementById(`nav-${tabId}`).className = "flex flex-col items-center gap-1 text-accentCyan";
+            activeTab = tabId;
+        }
+
+        // Ödül Satın Alımı ve QR Kod Üretimi (Fintech Entegrasyonu)
+        function redeemReward(rewardName, cost) {
+            if (userBalance < cost) {
+                alert('Yetersiz bakiye! Lütfen odaklanarak biraz daha Coin kazanın.');
+                return;
+            }
+
+            // Bakiyeyi güncelle
+            userBalance -= cost;
+            document.getElementById('wallet-balance-top').innerText = userBalance.toFixed(2);
+            document.getElementById('wallet-balance-main').innerText = userBalance.toFixed(2);
+
+            // Başarılı uyarısı ve dinamik QR kodu oluşturma
+            const codePayload = `DEEPWORK-VOUCHER-${rewardName.toUpperCase()}-${Math.floor(Math.random()*100000)}`;
+            const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(codePayload)}`;
+            
+            document.getElementById('qr-image').src = qrImageUrl;
+            document.getElementById('redeemed-title').innerText = `${rewardName} Alındı!`;
+            
+            // Modali Göster
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeQRModal() {
+            document.getElementById('qr-modal').classList.add('hidden');
+        }
+
+        // Ortam Ses Dalgaları Animasyonu (Farklı boyutlarda sallanma etkisi)
+        function animateSoundBars(active) {
+            const bars = document.querySelectorAll('.sound-bar');
+            if (active) {
+                soundInterval = setInterval(() => {
+                    bars.forEach(bar => {
+                        const randomHeight = Math.floor(Math.random() * 22) + 2;
+                        bar.style.height = `${randomHeight}px`;
+                    });
+                }, 200);
+            } else {
+                clearInterval(soundInterval);
+                bars.forEach((bar, index) => {
+                    const baseHeights = [8, 16, 4, 20, 12];
+                    bar.style.height = `${baseHeights[index]}px`;
+                });
+            }
+        }
+
+        // ================= GERÇEK KAMERA VE YAPAY ZEKA GÖZ HEDEFLEME SİMÜLASYONU =================
+        async function startRealWebcam() {
+            try {
+                // Kamera akışını al
+                videoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                const videoEl = document.getElementById('webcam');
+                videoEl.srcObject = videoStream;
+                videoEl.classList.remove('hidden');
+                
+                // Fallback tasarımı gizle
+                document.getElementById('camera-fallback').classList.add('hidden');
+                isRealWebcamActive = true;
+
+                // Göz takip katmanını çiz
+                drawCameraOverlay();
+            } catch (error) {
+                alert('Kameraya erişim izni verilmedi veya uygun kamera bulunamadı. Simülasyon modunda çalışmaya devam ediliyor.');
+            }
+        }
+
+        function drawCameraOverlay() {
+            const canvas = document.getElementById('camera-overlay');
+            const ctx = canvas.getContext('2d');
+            
+            // Canvas boyutlarını video ile eşitle
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            function render() {
+                if (!isRealWebcamActive) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Yapay Zeka Tarama Çizgisi
+                const scanY = (Date.now() / 15) % canvas.height;
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, scanY);
+                ctx.lineTo(canvas.width, scanY);
+                ctx.stroke();
+
+                // Göz Takip Hedef Kutuları (Mocking real coordinate coordinates in real-time)
+                if (isFocusing) {
+                    const noiseX = Math.sin(Date.now() / 200) * 4;
+                    const noiseY = Math.cos(Date.now() / 200) * 4;
+
+                    // Sol Göz Hedefi
+                    const eyeL_X = (canvas.width / 2) - 35 + noiseX;
+                    const eyeL_Y = (canvas.height / 2) - 15 + noiseY;
+                    drawTargetBox(ctx, eyeL_X, eyeL_Y, 20, '#06b6d4');
+
+                    // Sağ Göz Hedefi
+                    const eyeR_X = (canvas.width / 2) + 15 + noiseX;
+                    const eyeR_Y = (canvas.height / 2) - 15 + noiseY;
+                    drawTargetBox(ctx, eyeR_X, eyeR_Y, 20, '#06b6d4');
+
+                    // Gözbebeği kilitlenme metni
+                    ctx.fillStyle = '#06b6d4';
+                    ctx.font = 'bold 8px sans-serif';
+                    ctx.fillText('ODAK KİLİTLENDİ (AI)', (canvas.width / 2) - 45, (canvas.height / 2) + 25);
+                }
+
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        function drawTargetBox(ctx, x, y, size, color) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            
+            // Köşe çizgilerini çizme (Aesthetic AI Target)
+            const length = 5;
+            // Sol Üst
+            ctx.beginPath(); ctx.moveTo(x, y + length); ctx.lineTo(x, y); ctx.lineTo(x + length, y); ctx.stroke();
+            // Sağ Üst
+            ctx.beginPath(); ctx.moveTo(x + size - length, y); ctx.lineTo(x + size, y); ctx.lineTo(x + size, y + length); ctx.stroke();
+            // Sol Alt
+            ctx.beginPath(); ctx.moveTo(x, y + size - length); ctx.lineTo(x, y + size); ctx.lineTo(x + length, y + size); ctx.stroke();
+            // Sağ Alt
+            ctx.beginPath(); ctx.moveTo(x + size - length, y + size); ctx.lineTo(x + size, y + size); ctx.lineTo(x + size, y + size - length); ctx.stroke();
+
+            // Merkez noktası
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
+            ctx.beginPath();
+            ctx.arc(x + size/2, y + size/2, 2, 0, 2*Math.PI);
+            ctx.fill();
+        }
+
+        // Sayfa Yüklendiğinde İlk Kurulum
+        window.addEventListener('resize', () => {
+            if (isRealWebcamActive) {
+                const canvas = document.getElementById('camera-overlay');
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+        });
+    </script>
+</body>
+</html>
